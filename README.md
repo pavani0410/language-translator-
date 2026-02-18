@@ -1,10 +1,26 @@
 Language Translator (Kannada ↔ English)
 
-This project implements a Neural Machine Translation (NMT) system for translating between Kannada and English using a Sequence-to-Sequence (Seq2Seq) deep learning architecture. The model is built using an Encoder–Decoder framework with an attention mechanism to improve contextual understanding and translation accuracy.
+This project implements a Neural Machine Translation (NMT) system for translating between Kannada and English using a Sequence-to-Sequence (Seq2Seq) deep learning architecture.
+
+The model is built using an Encoder–Decoder framework with an Attention mechanism to improve contextual understanding and translation accuracy.
 
 Project Overview
 
-The goal of this project is to develop a bilingual translation system capable of handling Kannada and English sentence pairs. The system performs text preprocessing, tokenization, model training, and inference for translation tasks.
+The objective of this project is to develop a bilingual translation system capable of handling Kannada and English sentence pairs.
+
+The system performs:
+
+Text preprocessing
+
+Tokenization
+
+Sequence padding
+
+Model training
+
+Model evaluation
+
+Inference for translation
 
 The dataset required for training is provided in data.json.
 
@@ -15,7 +31,7 @@ The dataset can be downloaded from:
 data.json
 
 
-The file should contain paired sentences in JSON format, for example:
+The file should contain paired sentences in JSON format as shown below:
 
 [
   {
@@ -29,17 +45,17 @@ Each entry must contain corresponding English and Kannada sentence pairs.
 
 Model Architecture
 
-The translation system is based on:
+The translation system is based on the following components:
 
-Encoder: LSTM-based network that processes the input sentence
+Encoder: LSTM-based network that encodes the input sentence into context vectors
 
 Decoder: LSTM-based network that generates the translated sentence
 
-Attention Mechanism: Improves performance on longer sentences by focusing on relevant encoder outputs
+Attention Mechanism: Helps the decoder focus on relevant parts of the input sequence
 
 Embedding Layer: Converts tokens into dense vector representations
 
-Softmax Layer: Produces probability distribution over vocabulary
+Softmax Output Layer: Produces probability distribution over the vocabulary
 
 Installation
 
@@ -49,13 +65,13 @@ git clone https://github.com/yourusername/language-translator.git
 cd language-translator
 
 
-Install required dependencies:
+Install the required dependencies:
 
 pip install -r requirements.txt
 
 Usage
 
-Ensure data.json is placed in the project directory.
+Ensure that data.json is placed in the project directory.
 
 Open the notebook or run the training script:
 
@@ -67,7 +83,7 @@ or
 python train.py
 
 
-After training, use the inference section to translate new sentences.
+Train the model and use the inference section to translate new sentences.
 
 Project Structure
 ├── data.json
@@ -76,14 +92,26 @@ Project Structure
 ├── model/
 └── README.md
 
-Future Work
+Evaluation Metrics
+
+The model performance can be evaluated using:
+
+Training Loss
+
+Validation Loss
+
+Accuracy
+
+BLEU Score (optional extension)
+
+Future Improvements
 
 Implementation using Transformer architecture
 
-Integration of pretrained embeddings
+Integration of pretrained word embeddings
 
-Expansion of training dataset
+Expansion of the training dataset
 
-Deployment as a web application
+Deployment as a Flask/Django web application
 
 REST API integration for real-time translation
